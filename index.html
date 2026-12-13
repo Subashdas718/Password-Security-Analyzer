@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Password Security Analyzer – Have I Been Pwned Checker. Securely check whether your password has appeared in known data breaches using client-side SHA-1 k-anonymity."
+  />
+  <title>Password Security Analyzer – Have I Been Pwned Checker</title>
+
+  <!-- Google Fonts for clean SaaS typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Animated ambient background layer -->
+  <div class="bg-ambient" aria-hidden="true">
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+    <div class="bg-orb bg-orb-3"></div>
+    <div class="bg-grid"></div>
+  </div>
+
+  <!-- =========================================================
+       A. NAVIGATION BAR
+       ========================================================= -->
+  <header class="site-header" id="top">
+    <nav class="navbar container" aria-label="Primary Navigation">
+      <a href="#home" class="brand-logo" aria-label="Password Security Analyzer Home">
+        <span class="brand-icon-wrap" aria-hidden="true">
+          <svg class="icon-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            <path d="M9 12l2 2 4-4" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Password Security Analyzer</span>
+          <span class="brand-tag">HIBP k-Anonymity</span>
+        </span>
+      </a>
+
+      <div class="nav-controls">
+        <ul class="nav-links" id="nav-menu">
+          <li><a href="#home" class="nav-link active">Home</a></li>
+          <li><a href="#checker" class="nav-link">Password Checker</a></li>
+          <li><a href="#security-info" class="nav-link">Security Information</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+        </ul>
+
+        <button
+          type="button"
+          id="theme-toggle"
+          class="theme-toggle-btn"
+          aria-label="Switch to light mode"
+          aria-pressed="false"
+          title="Toggle dark/light theme"
+        >
+          <!-- Sun icon (shown in dark mode to switch to light) -->
+          <svg class="theme-icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" />
+            <line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </svg>
+          <!-- Moon icon (shown in light mode to switch to dark) -->
+          <svg class="theme-icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          id="mobile-menu-toggle"
+          class="hamburger-btn"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="nav-menu"
+        >
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         B. HERO SECTION
+         ========================================================= -->
+    <section class="hero-section" id="home">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>Client-Side Privacy • Zero Password Storage</span>
+          </div>
+
+          <h1 class="hero-title">
+            Is Your Password <span class="gradient-text">Really Safe?</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            Discover whether your password has appeared in known data breaches.
+            Check your password securely using the Have I Been Pwned database.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#checker" id="hero-cta-check" class="btn btn-primary btn-glow">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <path d="M9 12l2 2 4-4" />
+              </svg>
+              <span>Check My Password</span>
+            </a>
+
+            <a href="#security-info" class="btn btn-secondary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="12" y1="16" x2="12" y2="12" />
+                <line x1="12" y1="8" x2="12.01" y2="8" />
+              </svg>
+              <span>Learn About Security</span>
+            </a>
+          </div>
+
+          <ul class="hero-trust-list" aria-label="Privacy highlights">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span>Web Crypto SHA-1</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span>5-Char Range Query</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span>100% Browser-Based</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Cybersecurity Shield Illustration & Floating Icons -->
+        <div class="hero-visual" aria-hidden="true">
+          <div class="shield-stage">
+            <div class="orbit-ring orbit-ring-outer"></div>
+            <div class="orbit-ring orbit-ring-inner"></div>
+
+            <!-- Floating security icons -->
+            <div class="float-badge float-badge-1">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+              </svg>
+              <span>k-Anonymity</span>
+            </div>
+
+            <div class="float-badge float-badge-2">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4" />
+              </svg>
+              <span>SHA-1 Prefix</span>
+            </div>
+
+            <div class="float-badge float-badge-3">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <ellipse cx="12" cy="5" rx="9" ry="3" />
+                <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" />
+                <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
+              </svg>
+              <span>HIBP v3 API</span>
+            </div>
+
+            <!-- Main Shield Illustration SVG -->
+            <svg class="hero-shield-svg" viewBox="0 0 260 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="shieldBorderGrad" x1="30" y1="20" x2="230" y2="260" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#22D3EE" />
+                  <stop offset="50%" stop-color="#3478F6" />
+                  <stop offset="100%" stop-color="#8B5CF6" />
+                </linearGradient>
+                <linearGradient id="shieldFillGrad" x1="130" y1="24" x2="130" y2="256" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#3478F6" stop-opacity="0.28" />
+                  <stop offset="55%" stop-color="#8B5CF6" stop-opacity="0.18" />
+                  <stop offset="100%" stop-color="#101B3D" stop-opacity="0.7" />
+                </linearGradient>
+                <linearGradient id="lockGrad" x1="95" y1="90" x2="165" y2="180" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#22D3EE" />
+                  <stop offset="100%" stop-color="#3478F6" />
+                </linearGradient>
+              </defs>
+
+              <!-- Outer shield silhouette -->
+              <path
+                d="M130 22L224 58V130C224 191.5 184 238.5 130 258C76 238.5 36 191.5 36 130V58L130 22Z"
+                fill="url(#shieldFillGrad)"
+                stroke="url(#shieldBorderGrad)"
+                stroke-width="3"
+              />
+
+              <!-- Inner geometric shield line -->
+              <path
+                d="M130 40L206 69V129C206 180.5 173.5 220 130 237C86.5 220 54 180.5 54 129V69L130 40Z"
+                stroke="#22D3EE"
+                stroke-opacity="0.35"
+                stroke-width="1.5"
+                stroke-dasharray="6 6"
+              />
+
+              <!-- Center Lock Core -->
+              <rect x="94" y="122" width="72" height="58" rx="14" fill="#080D24" fill-opacity="0.85" stroke="url(#lockGrad)" stroke-width="2.5" />
+              <path d="M108 122V104C108 91.85 117.85 82 130 82C142.15 82 152 91.85 152 104V122" stroke="url(#lockGrad)" stroke-width="4" stroke-linecap="round" />
+              <circle cx="130" cy="147" r="7" fill="#22D3EE" />
+              <path d="M130 153V164" stroke="#22D3EE" stroke-width="3.5" stroke-linecap="round" />
+
+              <!-- Scanning highlight bar -->
+              <rect class="shield-scan-bar" x="62" y="95" width="136" height="4" rx="2" fill="#22D3EE" fill-opacity="0.65" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         C. PASSWORD CHECKER DASHBOARD & D. ANALYSIS RESULT
+         ========================================================= -->
+    <section class="checker-section" id="checker">
+      <div class="container">
+        <div class="glass-card scanner-card">
+          <div class="scanner-header">
+            <span class="section-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+              <span>Live Breach Scanner</span>
+            </span>
+            <h2 class="scanner-title">Password Security Scanner</h2>
+            <p class="scanner-subtitle">
+              Check whether your password has been exposed in known data breaches.
+            </p>
+          </div>
+
+          <form id="password-checker-form" class="scanner-form" novalidate>
+            <label for="password-input" class="sr-only">Enter password to check for breaches</label>
+
+            <div class="input-group" id="input-group">
+              <span class="input-icon-left" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
+              </span>
+
+              <input
+                type="password"
+                id="password-input"
+                class="password-input"
+                placeholder="Enter a password to scan safely..."
+                autocomplete="off"
+                autocapitalize="off"
+                autocorrect="off"
+                spellcheck="false"
+                aria-describedby="validation-message privacy-note"
+              />
+
+              <button
+                type="button"
+                id="toggle-visibility-btn"
+                class="visibility-btn"
+                aria-label="Show password"
+                aria-pressed="false"
+                title="Show or hide password"
+              >
+                <!-- Eye icon (show) -->
+                <svg class="eye-icon icon-eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+                <!-- Eye-off icon (hide) -->
+                <svg class="eye-icon icon-eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" />
+                  <line x1="1" y1="1" x2="23" y2="23" />
+                </svg>
+              </button>
+            </div>
+
+            <!-- Inline validation error message -->
+            <p id="validation-message" class="validation-message hidden" role="alert"></p>
+
+            <div class="scanner-actions">
+              <button type="submit" id="check-password-btn" class="btn btn-primary btn-glow">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8" />
+                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                </svg>
+                <span>Check Password</span>
+              </button>
+
+              <button type="button" id="clear-btn" class="btn btn-ghost">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="3 6 5 6 21 6" />
+                  <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+                  <path d="M10 11v6" />
+                  <path d="M14 11v6" />
+                </svg>
+                <span>Clear</span>
+              </button>
+            </div>
+
+            <!-- Educational k-Anonymity pipeline indicator -->
+            <div class="pipeline-steps" id="pipeline-steps" aria-label="Privacy verification steps">
+              <div class="pipeline-step" data-step="hash">
+                <span class="step-dot">1</span>
+                <span>Local SHA-1 Hash</span>
+              </div>
+              <div class="pipeline-divider" aria-hidden="true"></div>
+              <div class="pipeline-step" data-step="query">
+                <span class="step-dot">2</span>
+                <span>5-Char Range Query</span>
+              </div>
+              <div class="pipeline-divider" aria-hidden="true"></div>
+              <div class="pipeline-step" data-step="compare">
+                <span class="step-dot">3</span>
+                <span>In-Browser Comparison</span>
+              </div>
+            </div>
+
+            <p id="privacy-note" class="privacy-note">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+              <span>Your password never leaves your device. Only the first 5 characters of its SHA-1 hash are sent via HTTPS.</span>
+            </p>
+          </form>
+
+          <!-- Loading Animation -->
+          <div id="loading-state" class="loading-state hidden" role="status" aria-live="polite">
+            <div class="cyber-spinner" aria-hidden="true">
+              <div class="spinner-ring"></div>
+              <div class="spinner-core"></div>
+            </div>
+            <p class="loading-title">Scanning Breach Database...</p>
+            <p class="loading-subtitle">Hashing locally with Web Crypto API and querying HIBP k-anonymity range.</p>
+          </div>
+
+          <!-- Result Display Area -->
+          <div id="result-container" class="result-container hidden" aria-live="polite">
+            <!-- Dynamically populated by script.js for Exposed / Safe / API Error -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         E. ADDITIONAL SECURITY INFORMATION
+         ========================================================= -->
+    <section class="info-section" id="security-info">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-pill">Cybersecurity Fundamentals</span>
+          <h2>Understanding Password Security</h2>
+          <p>
+            Learn how credential breaches happen, how k-anonymity protects your privacy,
+            and what makes an account truly resilient.
+          </p>
+        </div>
+
+        <div class="info-grid">
+          <article class="glass-card info-card accent-red">
+            <div class="card-icon icon-red" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                <line x1="12" y1="9" x2="12" y2="13" />
+                <line x1="12" y1="17" x2="12.01" y2="17" />
+              </svg>
+            </div>
+            <h3>What is a data breach?</h3>
+            <p>
+              A data breach occurs when unauthorized attackers access and copy sensitive
+              information—such as email addresses and password hashes—from a company or
+              service database, often leaking those credentials online.
+            </p>
+          </article>
+
+          <article class="glass-card info-card accent-blue">
+            <div class="card-icon icon-blue" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <rect x="9" y="10" width="6" height="5" rx="1" />
+                <path d="M10 10V8a2 2 0 1 1 4 0v2" />
+              </svg>
+            </div>
+            <h3>Why are strong passwords important?</h3>
+            <p>
+              Modern GPUs can test billions of simple password guesses per second. Long,
+              unpredictable passwords dramatically increase entropy and protect accounts
+              against brute-force and dictionary attacks.
+            </p>
+          </article>
+
+          <article class="glass-card info-card accent-cyan">
+            <div class="card-icon icon-cyan" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <ellipse cx="12" cy="5" rx="9" ry="3" />
+                <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" />
+                <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
+              </svg>
+            </div>
+            <h3>What is Have I Been Pwned?</h3>
+            <p>
+              Have I Been Pwned (HIBP) is a trusted security service created by Troy Hunt
+              that indexes billions of leaked passwords from real-world breaches so users
+              can check exposure without revealing their secrets.
+            </p>
+          </article>
+
+          <article class="glass-card info-card accent-purple">
+            <div class="card-icon icon-purple" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4" />
+              </svg>
+            </div>
+            <h3>Why should passwords be unique?</h3>
+            <p>
+              If you reuse one password across websites, a breach at a minor service lets
+              attackers run automated credential-stuffing bots to break into your banking,
+              email, and social accounts.
+            </p>
+          </article>
+
+          <article class="glass-card info-card accent-green">
+            <div class="card-icon icon-green" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="5" y="2" width="14" height="20" rx="2" ry="2" />
+                <line x1="12" y1="18" x2="12.01" y2="18" />
+                <path d="M9 9l2 2 4-4" />
+              </svg>
+            </div>
+            <h3>What is two-factor authentication?</h3>
+            <p>
+              Two-factor authentication (2FA) requires a second verification factor—like an
+              authenticator app code or hardware security key—blocking unauthorized logins
+              even if your password is leaked.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         F. PASSWORD SAFETY TIPS
+         ========================================================= -->
+    <section class="tips-section" id="safety-tips">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-pill">Best Practices</span>
+          <h2>Password Safety Tips</h2>
+          <p>
+            Follow these industry-recommended habits to protect your digital identity across
+            every online service.
+          </p>
+        </div>
+
+        <div class="tips-grid">
+          <article class="glass-card tip-card">
+            <div class="tip-icon icon-cyan" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="4 7 4 4 20 4 20 7" />
+                <line x1="9" y1="20" x2="15" y2="20" />
+                <line x1="12" y1="4" x2="12" y2="20" />
+              </svg>
+            </div>
+            <div class="tip-body">
+              <h3>Use at least 12–16 characters</h3>
+              <p>Length is the strongest defense. Aim for 12–16+ characters or a memorable multi-word passphrase.</p>
+            </div>
+          </article>
+
+          <article class="glass-card tip-card">
+            <div class="tip-icon icon-purple" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 2 7 12 12 22 7 12 2" />
+                <polyline points="2 17 12 22 22 17" />
+                <polyline points="2 12 12 17 22 12" />
+              </svg>
+            </div>
+            <div class="tip-body">
+              <h3>Combine different character types</h3>
+              <p>Mix uppercase letters, lowercase letters, numbers, and symbols unpredictably without common substitutions.</p>
+            </div>
+          </article>
+
+          <article class="glass-card tip-card">
+            <div class="tip-icon icon-orange" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+                <line x1="3" y1="3" x2="21" y2="21" />
+              </svg>
+            </div>
+            <div class="tip-body">
+              <h3>Avoid personal information</h3>
+              <p>Never include birthdays, names, phone numbers, pet names, or dictionary patterns that attackers can guess.</p>
+            </div>
+          </article>
+
+          <article class="glass-card tip-card">
+            <div class="tip-icon icon-red" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="4.93" y1="4.93" x2="19.07" y2="19.07" />
+              </svg>
+            </div>
+            <div class="tip-body">
+              <h3>Never reuse passwords</h3>
+              <p>Give every account its own distinct password so one compromised site cannot unlock your other accounts.</p>
+            </div>
+          </article>
+
+          <article class="glass-card tip-card">
+            <div class="tip-icon icon-green" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <path d="M9 12l2 2 4-4" />
+              </svg>
+            </div>
+            <div class="tip-body">
+              <h3>Enable two-factor authentication</h3>
+              <p>Turn on app-based TOTP or hardware key 2FA on email, financial, and cloud accounts whenever possible.</p>
+            </div>
+          </article>
+
+          <article class="glass-card tip-card">
+            <div class="tip-icon icon-blue" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="16" rx="2" />
+                <circle cx="12" cy="12" r="3" />
+                <line x1="12" y1="9" x2="12" y2="7" />
+                <line x1="12" y1="17" x2="12" y2="15" />
+              </svg>
+            </div>
+            <div class="tip-body">
+              <h3>Use a trusted password manager</h3>
+              <p>Password managers generate and securely store unique random passwords so you only need to memorize one master passphrase.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         G. STATISTICS / INFORMATION & ABOUT SECTION
+         ========================================================= -->
+    <section class="stats-section" id="about">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-pill">Session Diagnostics &amp; Architecture</span>
+          <h2>Privacy-First Verification</h2>
+          <p>
+            Transparent metrics for your current browser session—no fake statistics,
+            no tracking cookies, and zero password retention.
+          </p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="glass-card stat-card">
+            <div class="stat-top">
+              <span class="stat-label">Passwords Checked (Session)</span>
+              <span class="stat-icon icon-blue" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                </svg>
+              </span>
+            </div>
+            <div class="stat-value" id="session-check-count">0</div>
+            <p class="stat-note">Counts checks completed in this tab only; resets on reload.</p>
+          </div>
+
+          <div class="glass-card stat-card">
+            <div class="stat-top">
+              <span class="stat-label">HIBP API Connection Status</span>
+              <span class="stat-icon icon-cyan" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12.55a11 11 0 0 1 14.08 0" />
+                  <path d="M1.42 9a16 16 0 0 1 21.16 0" />
+                  <path d="M8.53 16.11a6 6 0 0 1 6.95 0" />
+                  <line x1="12" y1="20" x2="12.01" y2="20" />
+                </svg>
+              </span>
+            </div>
+            <div class="stat-status-row">
+              <span class="status-indicator status-ready" id="api-status-dot" aria-hidden="true"></span>
+              <span class="stat-value stat-value-sm" id="api-status-text">Ready</span>
+            </div>
+            <p class="stat-note" id="api-status-detail">Awaiting check via HTTPS range endpoint.</p>
+          </div>
+
+          <div class="glass-card stat-card">
+            <div class="stat-top">
+              <span class="stat-label">Password Privacy Protection</span>
+              <span class="stat-icon icon-green" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  <path d="M9 12l2 2 4-4" />
+                </svg>
+              </span>
+            </div>
+            <div class="stat-value stat-value-sm">k-Anonymity (5-Char)</div>
+            <p class="stat-note">Full password &amp; remaining 35 hash chars never leave your browser.</p>
+          </div>
+
+          <div class="glass-card stat-card">
+            <div class="stat-top">
+              <span class="stat-label">Security Checking Method</span>
+              <span class="stat-icon icon-purple" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6" />
+                  <polyline points="8 6 2 12 8 18" />
+                </svg>
+              </span>
+            </div>
+            <div class="stat-value stat-value-sm">Web Crypto SHA-1</div>
+            <p class="stat-note">SHA-1 is used strictly for HIBP API indexing—not for password storage.</p>
+          </div>
+        </div>
+
+        <!-- Educational About Panel -->
+        <div class="glass-card about-architecture">
+          <div class="about-copy">
+            <h3>How k-Anonymity Protects You</h3>
+            <p>
+              When you run a scan, your browser converts the input into an uppercase SHA-1
+              digest using the native <strong>Web Crypto API</strong> (<code>crypto.subtle.digest</code>).
+              Only the first <strong>5 hex characters</strong> are transmitted over HTTPS to
+              <code>api.pwnedpasswords.com/range/</code>. The server responds with all matching
+              hash suffixes, and your browser checks for a match completely locally.
+            </p>
+            <p class="about-security-clarification">
+              <strong>Important Security Note:</strong> SHA-1 is used here solely because the
+              Have I Been Pwned Pwned Passwords dataset is indexed by SHA-1 hashes. SHA-1 is
+              <em>not</em> suitable for securely storing passwords in databases—production
+              authentication systems must use salted memory-hard algorithms like Argon2id or bcrypt.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       H. FOOTER
+       ========================================================= -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="footer-title-row">
+          <span class="brand-icon-wrap small" aria-hidden="true">
+            <svg class="icon-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              <path d="M9 12l2 2 4-4" />
+            </svg>
+          </span>
+          <strong>Password Security Analyzer – Have I Been Pwned Checker</strong>
+        </div>
+        <p class="footer-desc">
+          A privacy-first, frontend-only cybersecurity web application for detecting leaked
+          passwords against the Have I Been Pwned Pwned Passwords v3 range API.
+        </p>
+      </div>
+
+      <div class="footer-meta">
+        <div class="footer-meta-block">
+          <h4>Technology Stack</h4>
+          <p>HTML5 • CSS3 • Vanilla JavaScript • Web Crypto API • HIBP Pwned Passwords API v3</p>
+        </div>
+        <div class="footer-meta-block">
+          <h4>Project Repository</h4>
+          <a
+            href="https://github.com/your-username/password-security-analyzer"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="footer-link"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+            </svg>
+            <span>GitHub Repository (Placeholder)</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p class="privacy-statement">
+        <strong>Privacy Statement:</strong> Passwords entered in this tool are processed locally
+        in memory, never logged to the console, never saved in browser storage, and never sent
+        over the network.
+      </p>
+      <p class="copyright">
+        &copy; 2026 Password Security Analyzer. Built for cybersecurity education.
+      </p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
