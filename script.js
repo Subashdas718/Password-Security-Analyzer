@@ -215,6 +215,7 @@
     try {
       const response = await fetch(`${HIBP_RANGE_ENDPOINT}${prefix}`, {
         method: "GET",
+        cache: "no-store",
         signal: controller.signal,
       });
 
